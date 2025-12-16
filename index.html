@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akbility LLC - Technology Solutions & Venture Studio</title>
+    <meta name="description" content="Akbility LLC is a technology holding company and venture studio building innovative software products and services.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text: #eaeaea;
+            --text-muted: #a0a0a0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--highlight);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 32px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--highlight);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 32px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--highlight);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--highlight);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Ventures Section */
+        .ventures {
+            padding: 80px 0;
+        }
+
+        .venture-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 24px;
+        }
+
+        .venture-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--highlight);
+        }
+
+        .venture-item p {
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .contact-info {
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            margin: 24px 0;
+        }
+
+        .contact-item label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-item a,
+        .contact-item span {
+            color: var(--text);
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--highlight);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .footer-content {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-content p {
+            margin: 8px 0;
+        }
+
+        .legal-links {
+            margin-top: 16px;
+        }
+
+        .legal-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 16px;
+            font-size: 0.85rem;
+        }
+
+        .legal-links a:hover {
+            color: var(--text);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            nav a {
+                margin: 0 16px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="/" class="logo">Akbility<span>LLC</span></a>
+                <nav>
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#ventures">Ventures</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Building the <span>Future</span><br>of Technology</h1>
+                <p>Akbility LLC is a technology holding company and venture studio creating innovative software products and services that solve real-world problems.</p>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About Akbility LLC</h2>
+                <p class="section-subtitle">We are a Delaware-registered technology company focused on building, launching, and scaling software ventures. Our mission is to create impactful solutions through innovation and entrepreneurship.</p>
+            </div>
+        </section>
+
+        <section id="services" class="about">
+            <div class="container">
+                <h2 class="section-title">What We Do</h2>
+                <p class="section-subtitle">We specialize in developing technology products and providing software services across multiple industries.</p>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">&#128640;</div>
+                        <h3>Venture Building</h3>
+                        <p>We ideate, build, and scale technology startups from concept to market. Our venture studio model allows for rapid iteration and growth.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">&#128187;</div>
+                        <h3>Software Development</h3>
+                        <p>Custom software solutions including web applications, mobile apps, APIs, and enterprise systems built with modern technologies.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">&#129302;</div>
+                        <h3>AI & Automation</h3>
+                        <p>Intelligent automation solutions leveraging artificial intelligence and machine learning to streamline business operations.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">&#128202;</div>
+                        <h3>SaaS Products</h3>
+                        <p>We develop and operate subscription-based software products that provide ongoing value to businesses and consumers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ventures" class="ventures">
+            <div class="container">
+                <h2 class="section-title">Our Ventures</h2>
+                <p class="section-subtitle">Portfolio companies and products built under Akbility LLC</p>
+
+                <div class="venture-item">
+                    <h3>ClutchLead</h3>
+                    <p>AI-powered lead generation and sales automation platform helping businesses find and convert high-quality prospects through intelligent outreach.</p>
+                </div>
+
+                <div class="venture-item">
+                    <h3>Trading Systems</h3>
+                    <p>Algorithmic trading and market analysis tools built for quantitative trading strategies and financial data analysis.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-subtitle">Get in touch with our team</p>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <label>Company</label>
+                        <span>Akbility LLC</span>
+                    </div>
+
+                    <div class="contact-item">
+                        <label>Email</label>
+                        <a href="mailto:akbilityllc@gmail.com">akbilityllc@gmail.com</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <label>Location</label>
+                        <span>United States</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p><strong>Akbility LLC</strong></p>
+                <p>A Delaware Limited Liability Company</p>
+                <p>&copy; 2025 Akbility LLC. All rights reserved.</p>
+
+                <div class="legal-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
